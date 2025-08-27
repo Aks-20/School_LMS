@@ -1,0 +1,59 @@
+package com.ncu.School_Lms.course.services;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.modelmapper.ModelMapper;
+
+import com.ncu.School_Lms.course.dto.CourseDto;  // adjust if needed
+import com.ncu.School_Lms.course.irepository.ICourseRepository;
+import com.ncu.School_Lms.course.models.CourseModel;
+
+@Service(value = "CourseService")
+public class CourseService {
+
+    ICourseRepository _CourseRepository;
+    ModelMapper _ModelMapper;
+
+    @Autowired
+    public CourseService(ICourseRepository courseRepository, ModelMapper modelMapper) {
+        this._CourseRepository = courseRepository;
+        this._ModelMapper = modelMapper;
+    }
+
+    public CourseDto GetCourseById(String courseId) {
+        CourseModel course = _CourseRepository.GetCourseById(courseId);
+        return _ModelMapper.map(course, CourseDto.class);
+    }
+
+    public String GetCourseNameById(String courseId) {
+        return  _CourseRepository.GetCourseNameById(courseId);
+    }
+
+    public String GetCourseIdByName(String courseName) {
+        String id = _CourseRepository.GetCourseIdByName(courseName);
+        return (id != null) ? id.toLowerCase() : null;
+    }
+
+    public CourseDto GetCourseByName(String courseName) {
+        CourseModel course = _CourseRepository.GetCourseByName(courseName);
+        return _ModelMapper.map(course, CourseDto.class);
+    }
+
+    public List<CourseDto> GetAllCourses() {
+        List<CourseModel> courses = _CourseRepository.GetAllCourses();
+        List<CourseDto> courseDtos = new ArrayList<>();
+        for (CourseModel course : courses) {
+            courseDtos.add(_ModelMapper.map(course, CourseDto.class));
+        }
+        return courseDtos;
+    }
+
+    public CourseDto AddCourse(CourseDto coursedto) {
+        CourseModel course = _ModelMapper.map(coursedto, CourseModel.class);
+        _CourseRepository.AddCourse(course);
+        return coursedto;
+    }
+}
