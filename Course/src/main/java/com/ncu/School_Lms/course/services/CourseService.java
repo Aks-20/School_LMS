@@ -3,11 +3,12 @@ package com.ncu.School_Lms.course.services;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.modelmapper.ModelMapper;
+import org.springframework.web.client.RestClient;  // adjust if needed
 
-import com.ncu.School_Lms.course.dto.CourseDto;  // adjust if needed
+import com.ncu.School_Lms.course.dto.CourseDto;
 import com.ncu.School_Lms.course.irepository.ICourseRepository;
 import com.ncu.School_Lms.course.models.CourseModel;
 
@@ -16,11 +17,16 @@ public class CourseService {
 
     ICourseRepository _CourseRepository;
     ModelMapper _ModelMapper;
+     final RestClient _EnrollmentRestClient;
 
     @Autowired
-    public CourseService(ICourseRepository courseRepository, ModelMapper modelMapper) {
+     CourseService(ICourseRepository courseRepository, ModelMapper modelMapper, RestClient.Builder restClientBuilder) {
         this._CourseRepository = courseRepository;
         this._ModelMapper = modelMapper;
+        
+         
+            _EnrollmentRestClient = restClientBuilder.baseUrl("http://localhost:9007/enrollments").build();
+        
     }
 
     public CourseDto GetCourseById(String courseId) {

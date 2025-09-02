@@ -1,13 +1,13 @@
-package com.ncu.curriculum;
+package com.ncu.School_LMS.Enrollment;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class CurriculumServiceApplication 
+public class EnrollmentServiceApplication 
 {
     public static void main(String[] args) 
     {
-        SpringApplication.run(CurriculumServiceApplication.class, args);
+        SpringApplication.run(EnrollmentServiceApplication.class, args);
     }
 }
