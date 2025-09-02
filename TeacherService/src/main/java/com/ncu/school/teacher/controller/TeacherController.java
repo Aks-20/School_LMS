@@ -2,34 +2,44 @@ package com.ncu.school.teacher.controller;
 
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-
+import org.springframework.web.bind.annotation.RequestBody;
+import com.ncu.school.teacher.service.TeacherService;
+import com.ncu.school.teacher.dto.TeacherDto;
+import java.util.*;
 
 @RequestMapping("/teachers")
-@RestController
+@RestController  //already a bean class
 public class TeacherController{
-@GetMapping("/getTeacher")
-public String getTeachers() {
-    System.out.println("hello I am the teacher");
-    return "hello I am the teacher";
-}
 
-@GetMapping("/getTeacher/{teacherName}")
-public String getTeacherByName(@PathVariable ("teacherName") String teacherName){
-    System.out.println("hello from  " + teacherName);
-    return("hello from " + teacherName);
-}
+    private final TeacherService _TeacherService;
+
+    @Autowired
+    TeacherController(TeacherService teacherService){
+        this._TeacherService = teacherService;
+    }
+
+     @GetMapping(path = "/allteachers")
+     public List<TeacherDto> getAllTeachers() {
+    
+      return _TeacherService.getAllTeacher() ;
+    }
+
+    @GetMapping(path="/teachers/{teacherId}")
+    public TeacherDto getTeacherById(@PathVariable("teacherId") String teacherId){
+    return _TeacherService.getTeacherById(teacherId);
+    }
+
+    @PostMapping(path= "/teacher")
+    public TeacherDto addTeacher(@RequestBody TeacherDto teacherDto){
+   
+        return _TeacherService.addTeacher(teacherDto);
+    } 
 
 
-@GetMapping("/teacher")
-public String getTeacher(@RequestParam ("teacherName") String teacherName){
-    System.out.println("hello from  " + teacherName);
-    return("hello from " + teacherName);
-}
 
-//hello guys
-}
-
+    }
 
