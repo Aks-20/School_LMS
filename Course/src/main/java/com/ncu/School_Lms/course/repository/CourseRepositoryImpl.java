@@ -1,51 +1,59 @@
 package com.ncu.School_Lms.course.repository;
 
+import com.ncu.School_Lms.course.irepository.ICourseRepository;
+import com.ncu.School_Lms.course.models.CourseModel;
+
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
-import com.ncu.School_Lms.course.irepository.ICourseRepository;
-import com.ncu.School_Lms.course.models.CourseModel;
-
 @Repository("CourseRepositoryImpl")
 public class CourseRepositoryImpl implements ICourseRepository {
 
-    private final JdbcTemplate jdbcTemplate;
+    private final JdbcTemplate _JdbcTemplate;
 
     @Autowired
     public CourseRepositoryImpl(JdbcTemplate jdbcTemplate) {
-        this.jdbcTemplate = jdbcTemplate;
+        this._JdbcTemplate = jdbcTemplate;
     }
 
     @Override
     public List<CourseModel> GetAllCourses() {
         try {
-            String sql = "SELECT * FROM course"; // ✅ fixed
-            return jdbcTemplate.query(sql, new CourseRowMapper());
+            return _JdbcTemplate.query("SELECT * FROM course", new CourseRowMapper());
         } catch (Exception e) {
             System.out.println("Error fetching courses: " + e.getMessage());
-            return List.of();
+            return new ArrayList<>();
         }
     }
 
     @Override
     public CourseModel GetCourseById(String courseId) {
+        if (courseId == null || courseId.isBlank()) return null;
+        courseId = courseId.trim();
+
         try {
-            String sql = "SELECT * FROM course WHERE course_id=?";
-            return jdbcTemplate.queryForObject(sql, new CourseRowMapper(), courseId);
+            String query = "SELECT * FROM course WHERE c_id = ?";
+            List<CourseModel> list = _JdbcTemplate.query(query, new CourseRowMapper(), courseId);
+            return list.isEmpty() ? null : list.get(0);
         } catch (Exception e) {
-            System.out.println("Error fetching course by id: " + e.getMessage());
+            System.out.println("Error fetching course by ID: " + e.getMessage());
             return null;
         }
     }
 
     @Override
     public CourseModel GetCourseByName(String courseName) {
+        if (courseName == null || courseName.isBlank()) return null;
+        courseName = courseName.trim();
+
         try {
-            String sql = "SELECT * FROM course WHERE LOWER(course_name)=?";
-            return jdbcTemplate.queryForObject(sql, new CourseRowMapper(), courseName.toLowerCase());
+            String query = "SELECT * FROM course WHERE LOWER(c_name) = LOWER(?)";
+            List<CourseModel> list = _JdbcTemplate.query(query, new CourseRowMapper(), courseName);
+            return list.isEmpty() ? null : list.get(0);
         } catch (Exception e) {
             System.out.println("Error fetching course by name: " + e.getMessage());
             return null;
@@ -54,9 +62,15 @@ public class CourseRepositoryImpl implements ICourseRepository {
 
     @Override
     public CourseModel AddCourse(CourseModel course) {
+        if (course == null || course.getCourseName() == null) return null;
+
         try {
-            String sql = "INSERT INTO course(course_id, course_name, credit, student_count) VALUES(?,?,?,?)";
-            jdbcTemplate.update(sql, course.getCourseId(), course.getCourseName(), course.getCredit(), course.getStudentCount());
+            // Generate course ID
+            String courseId = "C" + (GetCourseCount() + 100 + 1);
+            course.setCourseId(courseId);
+
+            String sql = "INSERT INTO course (c_id, c_name, credit) VALUES (?, ?, ?)";
+            _JdbcTemplate.update(sql, course.getCourseId(), course.getCourseName(), course.getCredit());
             return course;
         } catch (Exception e) {
             System.out.println("Error adding course: " + e.getMessage());
@@ -65,37 +79,10 @@ public class CourseRepositoryImpl implements ICourseRepository {
     }
 
     @Override
-    public CourseModel DeleteCourseById(String courseId) {
-        CourseModel course = GetCourseById(courseId);
-        if (course == null) return null;
-
-        try {
-            String sql = "DELETE FROM course WHERE course_id=?";
-            jdbcTemplate.update(sql, courseId);
-            return course;
-        } catch (Exception e) {
-            System.out.println("Error deleting course: " + e.getMessage());
-            return null;
-        }
-    }
-
-    @Override
-    public CourseModel UpdateCourse(CourseModel course) {
-        try {
-            String sql = "UPDATE course SET course_name=?, credit=?, student_count=? WHERE course_id=?";
-            jdbcTemplate.update(sql, course.getCourseName(), course.getCredit(), course.getStudentCount(), course.getCourseId());
-            return course;
-        } catch (Exception e) {
-            System.out.println("Error updating course: " + e.getMessage());
-            return null;
-        }
-    }
-
-    @Override
     public Integer GetCourseCount() {
         try {
             String sql = "SELECT COUNT(*) FROM course";
-            return jdbcTemplate.queryForObject(sql, Integer.class);
+            return _JdbcTemplate.queryForObject(sql, Integer.class);
         } catch (Exception e) {
             System.out.println("Error fetching course count: " + e.getMessage());
             return 0;
@@ -104,45 +91,29 @@ public class CourseRepositoryImpl implements ICourseRepository {
 
     @Override
     public String GetCourseNameById(String courseId) {
+        if (courseId == null || courseId.isBlank()) return null;
+        courseId = courseId.trim();
+
         try {
-            String sql = "SELECT course_name FROM course WHERE course_id=?";
-            return jdbcTemplate.queryForObject(sql, String.class, courseId);
+            return _JdbcTemplate.queryForObject(
+                    "SELECT c_name FROM course WHERE c_id = ?", String.class, courseId);
         } catch (Exception e) {
-            System.out.println("Error fetching course name by id: " + e.getMessage());
+            System.out.println("Error fetching course name by ID: " + e.getMessage());
             return null;
         }
     }
 
     @Override
     public String GetCourseIdByName(String courseName) {
+        if (courseName == null || courseName.isBlank()) return null;
+        courseName = courseName.trim();
+
         try {
-            String sql = "SELECT course_id FROM course WHERE course_name=?";
-            return jdbcTemplate.queryForObject(sql, String.class, courseName);
+            return _JdbcTemplate.queryForObject(
+                    "SELECT c_id FROM course WHERE LOWER(c_name) = LOWER(?)", String.class, courseName);
         } catch (Exception e) {
-            System.out.println("Error fetching course id by name: " + e.getMessage());
+            System.out.println("Error fetching course ID by name: " + e.getMessage());
             return null;
-        }
-    }
-
-    @Override
-    public Integer GetCourseCreditById(String courseId) {
-        try {
-            String sql = "SELECT credit FROM course WHERE course_id=?";
-            return jdbcTemplate.queryForObject(sql, Integer.class, courseId);
-        } catch (Exception e) {
-            System.out.println("Error fetching credit by id: " + e.getMessage());
-            return 0;
-        }
-    }
-
-    @Override
-    public Integer GetCourseCreditByName(String courseName) {
-        try {
-            String sql = "SELECT credit FROM course WHERE course_name=?";
-            return jdbcTemplate.queryForObject(sql, Integer.class, courseName);
-        } catch (Exception e) {
-            System.out.println("Error fetching credit by name: " + e.getMessage());
-            return 0;
         }
     }
 }

@@ -1,45 +1,52 @@
 package com.ncu.School_Lms.course.models;
 
 public class CourseModel {
-    private String courseId;
-    private String courseName;
-    private int credit;
-    private int studentCount;
 
-    public CourseModel() {}
-
-    public CourseModel(String courseId, String courseName, int credit, int studentCount) {
-        this.courseId = courseId;
-        this.courseName = courseName;
-        this.credit = credit;
-        this.studentCount = studentCount;
+    String _CourseName;
+    int _Credit;
+    String _CourseId;
+    
+        public CourseModel() 
+    {
+        // Default constructor
     }
 
-    public String getCourseId() {
-        return courseId;
-    }
-    public void setCourseId(String courseId) {
-        this.courseId = courseId;
-    }
-
-    public String getCourseName() {
-        return courseName;
-    }
-    public void setCourseName(String courseName) {
-        this.courseName = courseName;
+    public CourseModel(String courseId, String courseName, Integer credit) 
+    {
+        this._CourseId = courseId;
+        this._CourseName = courseName;
+        this._Credit = credit;
     }
 
-    public int getCredit() {
-        return credit;
-    }
-    public void setCredit(int credit) {
-        this.credit = credit;
+    // setters and getters
+    public String getCourseId() 
+    {
+        return _CourseId;
     }
 
-    public int getStudentCount() {
-        return studentCount;
+    public void setCourseId(String courseId) 
+    {
+        _CourseId = courseId;
     }
-    public void setStudentCount(int studentCount) {
-        this.studentCount = studentCount;
+
+    public String getCourseName() 
+    {
+        return _CourseName;
     }
+
+    public void setCourseName(String courseName) 
+    {
+        _CourseName = courseName;
+    }
+
+    public Integer getCredit() 
+    {
+        return _Credit;
+    }
+
+    public void setCredit(Integer credits) 
+    {
+        _Credit = credits;
+    }
+
 }

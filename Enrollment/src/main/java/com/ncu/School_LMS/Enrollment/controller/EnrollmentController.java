@@ -19,28 +19,33 @@ import com.ncu.School_LMS.Enrollment.services.EnrollmentService;
 @RequestMapping("/enrollments")
 public class EnrollmentController {
 
-    private final EnrollmentService enrollmentService;
+    private final EnrollmentService _EnrollmentService;
 
     public EnrollmentController(EnrollmentService enrollmentService) {
-        this.enrollmentService = enrollmentService;
+        this._EnrollmentService = enrollmentService;
     }
 
-    @GetMapping("/all")
-    public ResponseEntity<List<EnrollmentDto>> getAllEnrollments() {
-        try {
-            List<EnrollmentDto> enrollments = enrollmentService.getAllEnrollments();
-            return ResponseEntity.ok(enrollments);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .build();
-        }
+@GetMapping(path = "/all")
+public List<EnrollmentDto> getAllEnrollments() 
+{
+    try
+    {
+        return _EnrollmentService.getAllEnrollments();
     }
+    catch (Exception e)
+    {
+        System.out.println("Error fetching enrollments: " + e.getMessage());
+        throw new RuntimeException("Error fetching enrollments", e);
+    }
+}
+
+
 
     @GetMapping("/rollnumber/{rollNumber}")
     public ResponseEntity<List<EnrollmentDto>> getEnrollmentByRollNumber(
             @PathVariable String rollNumber) {
         try {
-            List<EnrollmentDto> enrollments = enrollmentService.getEnrollmentByRollNumber(rollNumber);
+            List<EnrollmentDto> enrollments = _EnrollmentService.getEnrollmentByRollNumber(rollNumber);
             if (enrollments.isEmpty()) {
                 return ResponseEntity.notFound().build();
             }
@@ -55,7 +60,7 @@ public class EnrollmentController {
     public ResponseEntity<List<EnrollmentDto>> getEnrollmentByCourseId(
             @PathVariable String courseId) {
         try {
-            List<EnrollmentDto> enrollments = enrollmentService.getEnrollmentByCourseId(courseId);
+            List<EnrollmentDto> enrollments = _EnrollmentService.getEnrollmentByCourseId(courseId);
             if (enrollments.isEmpty()) {
                 return ResponseEntity.notFound().build();
             }
@@ -69,7 +74,7 @@ public class EnrollmentController {
     @PostMapping("/add")
     public ResponseEntity<String> addEnrollment(@RequestBody EnrollmentDto enrollment) {
         try {
-            enrollmentService.addEnrollment(enrollment);
+            _EnrollmentService.addEnrollment(enrollment);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("Enrollment created successfully.");
         } catch (Exception e) {
@@ -81,7 +86,7 @@ public class EnrollmentController {
     @DeleteMapping("/{rollNumber}")
     public ResponseEntity<String> deleteEnrollmentByRollNumber(@PathVariable String rollNumber) {
         try {
-            enrollmentService.deleteEnrollmentByRollNumber(rollNumber);
+            _EnrollmentService.deleteEnrollmentByRollNumber(rollNumber);
             return ResponseEntity.ok("Enrollment deleted successfully.");
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)

@@ -10,8 +10,7 @@ public class CourseDto {
     @JsonProperty("credits")
     private int credit;
 
-    public CourseDto() {
-    }
+    public CourseDto() {}
 
     public CourseDto(String courseName, int credit) {
         this.courseName = courseName;
@@ -21,7 +20,6 @@ public class CourseDto {
     public String getCourseName() {
         return courseName;
     }
-
     public void setCourseName(String courseName) {
         this.courseName = courseName;
     }
@@ -29,7 +27,6 @@ public class CourseDto {
     public int getCredit() {
         return credit;
     }
-
     public void setCredit(int credit) {
         this.credit = credit;
     }

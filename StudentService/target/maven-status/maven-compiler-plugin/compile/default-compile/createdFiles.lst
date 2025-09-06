@@ -1,7 +1,6 @@
 com\ncu\school\student\model\Student.class
 com\ncu\school\student\dto\StudentDto.class
 com\ncu\school\student\repository\StudentRowMapper.class
-com\ncu\school\student\service\StudentServiceApplication.class
 com\ncu\school\student\repository\StudentRepository.class
 com\ncu\school\student\controller\StudentController.class
 com\ncu\school\student\irepository\IStudentRepository.class

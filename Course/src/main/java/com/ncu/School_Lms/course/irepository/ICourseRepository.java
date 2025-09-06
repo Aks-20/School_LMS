@@ -9,14 +9,10 @@ public interface ICourseRepository {
     CourseModel GetCourseById(String courseId);
     CourseModel GetCourseByName(String courseName);
     CourseModel AddCourse(CourseModel course);
-    CourseModel DeleteCourseById(String courseId);
-    CourseModel UpdateCourse(CourseModel course);
 
     Integer GetCourseCount();
     String GetCourseNameById(String courseId);
     String GetCourseIdByName(String courseName);
-    Integer GetCourseCreditById(String courseId);
-    Integer GetCourseCreditByName(String courseName);
 }
 
 
