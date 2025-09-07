@@ -34,21 +34,29 @@ public class StudentService {
         _CourseRestClient = restClientBuilder.baseUrl("http://localhost:8083/courses").build();
     }
 
-    public List<StudentDto> getAllStudent(){
-
+     public List<StudentDto> getAllStudent() 
+    {
         List<Student> students = _StudentRepository.getAllStudent();
         List<StudentDto> studentDtos = new ArrayList<>();
-        for(Student student : students){
-            //get enrollments for this student from enrollment service;
-           List<EnrollmentDto> enrollments = getEnrollmentByRollNumber(student.get_StudentId());
-           if(enrollments == null || enrollments.isEmpty()){continue;}
-           List<String> courses = new ArrayList<>();
-           for(EnrollmentDto enrollment : enrollments){
-            String courseName = getCourseNameById(enrollment.getCourseId());
-            courses.add(courseName);
-           }
-           StudentDto dto = _ModelMapper.map(student, StudentDto.class);
-           studentDtos.add(dto);
+        for (Student student : students)
+        {
+            List<EnrollmentDto> enrollments = 
+            getEnrollmentByRollNumber(student.get_StudentId());
+            if (enrollments == null || enrollments.isEmpty()) 
+            {
+                continue; // Skip if no enrollments found
+            }
+
+            List<String> courses = new ArrayList<>();
+            for (EnrollmentDto enrollment : enrollments)
+            {
+                String courseName = 
+                getCourseNameById(enrollment.getCourseId());
+                courses.add(courseName);
+            }
+            student.set_Courses(courses);
+            StudentDto sdto = _ModelMapper.map(student, StudentDto.class);
+            studentDtos.add(sdto);
         }
 
         return studentDtos;
