@@ -16,8 +16,8 @@ public class StudentRowMapper implements RowMapper<Student> {
         }
 
         Student student = new Student();
-        student.set_StudentId(rs.getString("s_id"));
-        student.set_StudentName(rs.getString("s_name"));
+        student.setStudentId(rs.getString("s_id"));
+        student.setStudentName(rs.getString("s_name"));
         return student;
     }
 }

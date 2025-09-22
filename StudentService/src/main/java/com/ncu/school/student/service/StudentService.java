@@ -10,6 +10,8 @@ import org.springframework.web.client.RestClient;
 import com.ncu.school.student.dto.StudentDto;
 import com.ncu.school.student.dto.EnrollmentDto;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.MediaType;
+
 import com.ncu.school.student.irepository.IStudentRepository;
 import com.ncu.school.student.model.Student;
 
@@ -41,7 +43,7 @@ public class StudentService {
         for (Student student : students)
         {
             List<EnrollmentDto> enrollments = 
-            getEnrollmentByRollNumber(student.get_StudentId());
+            getEnrollmentByRollNumber(student.getStudentId());
             if (enrollments == null || enrollments.isEmpty()) 
             {
                 continue; // Skip if no enrollments found
@@ -54,7 +56,7 @@ public class StudentService {
                 getCourseNameById(enrollment.getCourseId());
                 courses.add(courseName);
             }
-            student.set_Courses(courses);
+            student.setCourses(courses);
             StudentDto sdto = _ModelMapper.map(student, StudentDto.class);
             studentDtos.add(sdto);
         }
@@ -68,11 +70,31 @@ public class StudentService {
        return dto;
     }
 
-    public StudentDto addStudent(StudentDto studentDto){
+    public String addStudent(StudentDto studentDto){
         Student student = _ModelMapper.map(studentDto, Student.class);
-        _StudentRepository.addStudent(student);
 
-        return studentDto;  //return void also
+        String rollNumber = "s" + (100 + _StudentRepository.getStudentCount() + 1);
+        student.setStudentId(rollNumber);
+
+        List<EnrollmentDto> enrollments = new ArrayList<>();
+        for(String courseName: student.getCourses()){
+
+            String courseId = getCourseIdByName(courseName);
+            if(courseId == null){
+                System.out.println("Bad Course name" + courseName);
+                return null;
+            }
+
+            EnrollmentDto enrollment = new EnrollmentDto();
+            enrollment.setStudentRollNumber(rollNumber);
+            enrollment.setCourseId(courseId);
+            enrollments.add(enrollment);
+        }
+
+        _StudentRepository.addStudent(student);
+        addEnrollments(enrollments);
+         return student.getStudentId();
+        // return studentDto;  //return void also
     }
 
 List<EnrollmentDto> getEnrollmentByRollNumber(String rollNumber ){
@@ -88,5 +110,40 @@ List<EnrollmentDto> getEnrollmentByRollNumber(String rollNumber ){
         .retrieve()
         .body(String.class);
 }
+
+  String getCourseIdByName(String courseName) 
+    {
+        try
+        {
+            return _CourseRestClient.get()
+                        .uri("/course/courseid/{coursename}", courseName)
+                        .retrieve()
+                        .body(String.class);
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error while fetching course ID: " + e.getMessage());
+            return null; // or throw a custom exception
+        }
+    }
+
+public void addEnrollments(List<EnrollmentDto> enrollmentDto)
+    {
+        try
+        {
+            _EnrollmentRestClient.post()
+                    .uri("/enrollment")
+                    .contentType(MediaType.APPLICATION_JSON)
+                    .body(enrollmentDto)
+                    .retrieve()
+                    .body(Void.class);
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error while adding enrollment: " + e.getMessage());
+        }
+    }
+
 }
+
 

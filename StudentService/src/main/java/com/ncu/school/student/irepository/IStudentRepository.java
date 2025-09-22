@@ -8,5 +8,6 @@ public interface IStudentRepository {
     public List<Student> getAllStudent();
     Student getStudentById(String studentId);
     Student addStudent(Student student);
+       Integer getStudentCount();
 
 }

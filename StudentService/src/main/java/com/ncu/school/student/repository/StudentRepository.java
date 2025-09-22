@@ -48,17 +48,18 @@ public class StudentRepository implements IStudentRepository {
 
         int count = getStudentCount();
         String studentId = "s" + (count + 100 + 1);
-        student.set_StudentId(studentId);
+        student.setStudentId(studentId);
 
         String sql = "INSERT INTO student (s_id, s_name) VALUES (?, ?)";
         _JdbcTemplate.update(sql,
-            student.get_StudentId(),
-            student.get_StudentName()
+            student.getStudentId(),
+            student.getStudentName()
         );
         return student;
     }
 
-    int getStudentCount(){
+    @Override
+    public Integer getStudentCount(){
         String sql = "SELECT COUNT(*) FROM student";
         return _JdbcTemplate.queryForObject(sql, Integer.class);
     }

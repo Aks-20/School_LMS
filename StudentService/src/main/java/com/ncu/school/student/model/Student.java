@@ -4,40 +4,40 @@ import java.util.List;
 
 public class Student {
     
-    String _StudentName;
-    String _StudentId;
-       List<String> _Courses;
+    String studentName;
+    String studentId;
+       List<String> courses;
 
     public Student(){}
 
     public Student(String studentId, String studentName, List<String> courses){
-        this._StudentId = studentId;
-        this._StudentName = studentName;
-        this._Courses = courses;
+        this.studentId = studentId;
+        this.studentName = studentName;
+        this.courses = courses;
     }
 
-    public String get_StudentName() {
-        return _StudentName;
+    public String getStudentName() {
+        return studentName;
     }
 
-    public void set_StudentName(String studentName) {
-        this._StudentName = studentName;
+    public void setStudentName(String studentName) {
+        this.studentName = studentName;
     }
 
-    public String get_StudentId() {
-        return _StudentId;
+    public String getStudentId() {
+        return studentId;
     }
 
-    public void set_StudentId(String studentId) {
-        this._StudentId = studentId;
+    public void setStudentId(String studentId) {
+        this.studentId = studentId;
     }
 
-    public List<String> get_Courses() {
-        return _Courses;
+    public List<String> getCourses() {
+        return courses;
     }
 
-    public void set_Courses(List<String> _Courses) {
-        this._Courses = _Courses;
+    public void setCourses(List<String> courses) {
+        this.courses = courses;
     }
-    
+
 }

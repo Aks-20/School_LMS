@@ -2,9 +2,9 @@ package com.ncu.School_Lms.course.models;
 
 public class CourseModel {
 
-    String _CourseName;
-    int _Credit;
-    String _CourseId;
+    String courseName;
+    int credit;
+    String courseId;
     
         public CourseModel() 
     {
@@ -13,40 +13,33 @@ public class CourseModel {
 
     public CourseModel(String courseId, String courseName, Integer credit) 
     {
-        this._CourseId = courseId;
-        this._CourseName = courseName;
-        this._Credit = credit;
+        this.courseId = courseId;
+        this.courseName = courseName;
+        this.credit = credit;
     }
 
-    // setters and getters
-    public String getCourseId() 
-    {
-        return _CourseId;
+    public String getCourseName() {
+        return courseName;
     }
 
-    public void setCourseId(String courseId) 
-    {
-        _CourseId = courseId;
+    public void setCourseName(String courseName) {
+        this.courseName = courseName;
     }
 
-    public String getCourseName() 
-    {
-        return _CourseName;
+    public int getCredit() {
+        return credit;
     }
 
-    public void setCourseName(String courseName) 
-    {
-        _CourseName = courseName;
+    public void setCredit(int credit) {
+        this.credit = credit;
     }
 
-    public Integer getCredit() 
-    {
-        return _Credit;
+    public String getCourseId() {
+        return courseId;
     }
 
-    public void setCredit(Integer credits) 
-    {
-        _Credit = credits;
+    public void setCourseId(String courseId) {
+        this.courseId = courseId;
     }
-
 }
+  

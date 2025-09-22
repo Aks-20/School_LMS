@@ -5,6 +5,7 @@ create table if not exists enrollment(
   s_id varchar(50) not null
 );
 
+select * from enrollment;
 insert into enrollment (c_id, s_id) values
 ('c101', 's101'),
 ('c102', 's101'),

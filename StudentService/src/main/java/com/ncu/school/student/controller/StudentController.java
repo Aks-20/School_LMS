@@ -34,9 +34,20 @@ public class StudentController {
         return _StudentService.getStudentById(studentId);
     }
 
-    @PostMapping(path= "/student")
-    public StudentDto addStudent(@RequestBody StudentDto studentDto){
-        return _StudentService.addStudent(studentDto);
-    } 
+     @PostMapping("/student")
+    public String AddStudent(@RequestBody StudentDto student) 
+    {
+        try
+        {
+            String rollnumber = _StudentService.addStudent(student);
+            return rollnumber;
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error adding student: " + e.getMessage());
+            throw new RuntimeException("Error adding student", e);
+        }
+    }
+
 
 }

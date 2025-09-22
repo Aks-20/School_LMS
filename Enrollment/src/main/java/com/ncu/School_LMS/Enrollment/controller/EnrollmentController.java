@@ -41,20 +41,23 @@ public List<EnrollmentDto> getAllEnrollments()
 
 
 
-    @GetMapping("/rollnumber/{rollNumber}")
-    public ResponseEntity<List<EnrollmentDto>> getEnrollmentByRollNumber(
-            @PathVariable String rollNumber) {
-        try {
-            List<EnrollmentDto> enrollments = _EnrollmentService.getEnrollmentByRollNumber(rollNumber);
-            if (enrollments.isEmpty()) {
-                return ResponseEntity.notFound().build();
-            }
-            return ResponseEntity.ok(enrollments);
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .build();
+@GetMapping("/rollnumber/{rollNumber}")
+public List<EnrollmentDto> getEnrollmentByRollNumber(@PathVariable String rollNumber) {
+    try {
+        List<EnrollmentDto> enrollments = _EnrollmentService.getEnrollmentByRollNumber(rollNumber);
+        if (enrollments.isEmpty()) {
+            throw new RuntimeException("No enrollments found for roll number: " + rollNumber);
         }
+        return enrollments;
+    } catch (Exception e) {
+        System.err.println("Error in enrollmentservice: " + e.getMessage());
+        e.printStackTrace(); // full error in console
+        throw new RuntimeException("EnrollmentService Error: " + e.getMessage(), e);
     }
+}
+
+
+
 
     @GetMapping("/courseid/{courseId}")
     public ResponseEntity<List<EnrollmentDto>> getEnrollmentByCourseId(
@@ -71,15 +74,17 @@ public List<EnrollmentDto> getAllEnrollments()
         }
     }
 
-    @PostMapping("/add")
-    public ResponseEntity<String> addEnrollment(@RequestBody EnrollmentDto enrollment) {
-        try {
+      @PostMapping("/enrollment")
+    public void addEnrollment(@RequestBody List<EnrollmentDto> enrollment) 
+    {
+        try
+        {
             _EnrollmentService.addEnrollment(enrollment);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("Enrollment created successfully.");
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                    .body("Error adding enrollment: " + e.getMessage());
+        }
+        catch (Exception e)
+        {
+            System.out.println("Error adding enrollment: " + e.getMessage());
+            throw new RuntimeException("Error adding enrollment", e);
         }
     }
 

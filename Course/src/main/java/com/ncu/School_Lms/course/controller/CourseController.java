@@ -32,11 +32,6 @@ public class CourseController
         return _CourseService.GetAllCourses();
     }
 
-    // @GetMapping(path = "/course/{courseId}")
-    // public CourseDto getCourseById(@PathVariable("courseId") String courseId) 
-    // {
-    //     return _CourseService.GetCourseById(courseId);
-    // }
 
 @GetMapping(path = "/course/{courseid}")
 public String getCourseNameById(@PathVariable("courseid") String courseid) {

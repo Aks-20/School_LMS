@@ -50,8 +50,13 @@ public class EnrollmentService {
         return enrollmentDtos;
     }
 
-    public void addEnrollment(EnrollmentDto enrollmentDto) {
-        enrollmentRepository.addEnrollment(modelMapper.map(enrollmentDto, Enrollment.class));
+  public void addEnrollment(List<EnrollmentDto> enrollmentdto) 
+    {
+        for (EnrollmentDto dto : enrollmentdto) 
+        {
+            enrollmentRepository.addEnrollment(modelMapper.map(dto,
+             Enrollment.class));
+        }
     }
 
     public void deleteEnrollmentByRollNumber(String rollNumber) {
